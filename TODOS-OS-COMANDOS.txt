@@ -1,0 +1,146 @@
+TODOS OS COMANDOS DO PROJETO
+============================
+
+Execute os comandos na raiz do projeto:
+    cd "C:\Users\ferna\Documents\work\projetos\modulo-engajamento-sitema-avaliacao-produto"
+
+Ou abra o terminal direto na pasta: no VS Code, use Terminal > Novo Terminal (Ctrl+').
+
+
+1. SERVIDOR
+-----------
+
+Desenvolvimento (uso diário):
+    bun dev
+    Sobe em http://localhost:3000 e recarrega sozinho ao alterar o código.
+
+Produção local:
+    bun run build
+    bun start
+    O "bun start" exige o "bun run build" antes.
+    Para outra porta:
+    bun start -p 3100
+
+Parar um servidor que está em segundo plano (troque 3000 pela porta):
+    powershell -Command "Get-NetTCPConnection -LocalPort 3000 -State Listen | Select -First 1 -Expand OwningProcess | % { Stop-Process -Id $_ -Force }"
+
+Se o servidor está no terminal, use Ctrl+C.
+
+
+2. QUALIDADE DO CÓDIGO
+----------------------
+
+bun run lint
+    Verifica o código com o Biome.
+
+bun run format
+    Formata os arquivos com o Biome.
+
+bunx tsc --noEmit
+    Checa os tipos do TypeScript sem gerar arquivos.
+
+bun run build
+    Gera a build de produção e testa se o projeto compila.
+
+
+3. DEPENDÊNCIAS E COMPONENTES
+-----------------------------
+
+bun install
+    Instala todas as dependências de package.json (use após clonar o projeto).
+
+bun add <pacote>
+    Instala uma dependência.
+
+bun add -d <pacote>
+    Instala uma dependência de desenvolvimento.
+
+bun remove <pacote>
+    Remove uma dependência.
+
+bunx shadcn@latest add <componente>
+    Adiciona um componente do Shadcn, por exemplo: card, form.
+
+
+4. GIT - PRIMEIRO ENVIO (já feito: git init e branch main)
+----------------------------------------------------------
+
+Conferir o que será enviado (o .env.local NÃO deve aparecer):
+    git status
+
+Adicionar o repositório remoto do GitHub (troque a URL pela do seu repositório):
+    git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+
+Primeiro commit:
+    git add .
+    git commit -m "Base do projeto e criação de conta (sign-up)"
+
+Primeiro envio:
+    git push -u origin main
+
+
+5. GIT - ENVIOS SEGUINTES
+-------------------------
+
+git status
+    Mostra o que mudou.
+
+git add .
+    Prepara todas as mudanças para o commit.
+
+git commit -m "Descreva a mudança"
+    Cria o commit.
+
+git push
+    Envia o commit ao GitHub.
+
+git pull
+    Baixa as mudanças do GitHub.
+
+
+6. GIT - CONSULTA E BRANCHES
+----------------------------
+
+git diff
+    Mostra as alterações linha por linha.
+
+git log --oneline
+    Lista os commits.
+
+git checkout -b nome-da-branch
+    Cria e troca para uma branch nova.
+
+git checkout main
+    Volta para a branch main.
+
+git branch
+    Lista as branches locais.
+
+
+7. ARQUIVOS IMPORTANTES
+-----------------------
+
+.env.local
+    Credenciais do Supabase. Não compartilhe e não faça commit dele.
+    O .gitignore já o ignora.
+
+supabase/migrations/
+    Migrações SQL. A tabela "accounts" está definida aqui.
+
+src/app/auth/sign-up/
+    Formulário de criação de conta e página de sucesso.
+
+src/app/api/v1/sign-up/route.ts
+    Endpoint POST /api/v1/sign-up.
+
+src/server/
+    Lógica do servidor: criação de conta, hash de senha e cliente do Supabase.
+
+src/lib/validations/sign-up.ts
+    Regras de validação usadas no formulário e no servidor.
+
+
+OBSERVAÇÃO
+----------
+Se o GitHub pedir autenticação, use um token de acesso pessoal ou faça login
+pelo navegador. Não grave senhas ou tokens dentro do projeto.

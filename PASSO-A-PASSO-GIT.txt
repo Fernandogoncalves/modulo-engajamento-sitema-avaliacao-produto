@@ -1,0 +1,119 @@
+PASSO A PASSO: PUBLICAR O PROJETO NO GIT (GITHUB)
+=================================================
+
+Pasta do projeto:
+    C:\Users\ferna\Documents\work\projetos\modulo-engajamento-sitema-avaliacao-produto
+
+Abra o terminal nessa pasta (no VS Code: Terminal > Novo Terminal, ou Ctrl+').
+
+
+PASSO 1: CRIAR O REPOSITÓRIO NO GITHUB
+--------------------------------------
+1. Entre em github.com.
+2. Clique em "New" (ou no "+" > "New repository").
+3. Dê um nome, por exemplo: modulo-engajamento-sistema-avaliacao-produto
+4. Deixe o repositório VAZIO:
+   - NÃO marque "Add a README file"
+   - NÃO escolha .gitignore
+   - NÃO escolha licença
+   (se marcar, o primeiro envio dá conflito)
+5. Clique em "Create repository".
+6. Copie a URL do repositório, no formato:
+       https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
+
+
+PASSO 2: CONFIGURAR SUA IDENTIDADE NO GIT (só na primeira vez no computador)
+---------------------------------------------------------------------------
+O Git registra quem fez cada commit. Use o mesmo e-mail da sua conta do GitHub.
+
+    git config --global user.name "Seu Nome"
+    git config --global user.email "seu-email@exemplo.com"
+
+Conferir:
+    git config --global --list
+
+
+PASSO 3: VER O QUE SERÁ ENVIADO
+-------------------------------
+    git status
+
+Confirme que o arquivo .env.local NÃO aparece na lista.
+Ele é ignorado pelo .gitignore, por guardar as credenciais do Supabase.
+
+
+PASSO 4: PREPARAR OS ARQUIVOS (stage)
+-------------------------------------
+    git add .
+
+O ponto final significa "tudo da pasta atual".
+Rode "git status" de novo: os arquivos devem aparecer em verde.
+
+
+PASSO 5: CRIAR O COMMIT
+-----------------------
+    git commit -m "Base do projeto e criação de conta (sign-up)"
+
+Um commit é um registro do estado do projeto, com uma mensagem curta
+descrevendo a mudança.
+
+
+PASSO 6: CONECTAR AO REPOSITÓRIO DO GITHUB
+------------------------------------------
+Troque a URL pela que você copiou no Passo 1:
+
+    git remote add origin https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
+
+"origin" é só um apelido para a URL remota.
+
+Para conferir:
+    git remote -v
+
+
+PASSO 7: ENVIAR (push)
+----------------------
+    git push -u origin main
+
+- push: envia os commits para o GitHub
+- origin: o destino configurado no Passo 6
+- main: a branch que será enviada
+- -u: o Git guarda essa ligação; nos próximos envios basta "git push"
+
+Na primeira vez, o Git pede autenticação. O GitHub não aceita senha comum. Opções:
+- Login pelo navegador: a janela do Git Credential Manager do Windows abre sozinha.
+- Token de acesso pessoal: em GitHub > Settings > Developer settings >
+  Personal access tokens, gere um token com permissão de escrita no repositório
+  e cole-o no lugar da senha.
+
+Se o push for rejeitado dizendo que há mudanças remotas, rode:
+    git pull
+e depois tente o push de novo.
+
+
+PASSO 8: CONFERIR NO GITHUB
+---------------------------
+Atualize a página do repositório. Os arquivos devem aparecer, e o commit
+"Base do projeto e criação de conta (sign-up)" deve estar listado.
+
+
+CICLO DO DIA A DIA (depois do primeiro envio)
+---------------------------------------------
+    git status                                  (o que mudou)
+    git add .                                   (preparar tudo)
+    git commit -m "mensagem curta da mudança"   (registrar)
+    git push                                    (enviar)
+
+
+SOLUÇÃO DE PROBLEMAS
+--------------------
+- "fatal: remote origin already exists"
+      Já existe um remote. Ajuste a URL com:
+      git remote set-url origin https://github.com/SEU-USUARIO/NOME.git
+
+- "nothing to commit"
+      Não há mudanças novas. Rode "git status" para conferir.
+
+- "failed to push" / "rejected"
+      Rode "git pull" e depois "git push".
+
+- .env.local aparece no git status
+      NÃO faça commit. Confira se o .gitignore contém a linha ".env*".

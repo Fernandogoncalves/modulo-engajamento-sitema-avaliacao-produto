@@ -1,0 +1,84 @@
+COMANDOS DO PROJETO
+===================
+
+Todos os comandos devem ser executados na raiz do projeto.
+
+
+SUBIR O SERVIDOR
+----------------
+
+Desenvolvimento (use este no dia a dia):
+    bun dev
+    Sobe em http://localhost:3000 e recarrega sozinho ao alterar o código.
+
+Produção local:
+    bun run build
+    bun start
+    O "bun start" só funciona depois do "bun run build".
+    Para outra porta, por exemplo 3100:
+    bun start -p 3100
+
+
+OUTROS COMANDOS
+---------------
+
+bun run lint
+    Verifica o código com o Biome (lint e formatação).
+
+bun run format
+    Formata os arquivos com o Biome.
+
+bunx tsc --noEmit
+    Checa os tipos do TypeScript sem gerar arquivos.
+
+bun run build
+    Gera a build de produção e testa se o projeto compila.
+
+bun install
+    Instala todas as dependências listadas em package.json.
+    Use depois de clonar o projeto.
+
+bun add <pacote>
+    Instala uma dependência.
+
+bun add -d <pacote>
+    Instala uma dependência de desenvolvimento.
+
+bun remove <pacote>
+    Remove uma dependência.
+
+bunx shadcn@latest add <componente>
+    Adiciona um componente do Shadcn, por exemplo: card, form.
+
+
+PARAR UM SERVIDOR
+-----------------
+
+Se o servidor está rodando no terminal, use Ctrl+C.
+
+Se ele foi iniciado em segundo plano, pare pela porta (troque 3000 pela porta usada):
+
+    powershell -Command "Get-NetTCPConnection -LocalPort 3000 -State Listen | Select -First 1 -Expand OwningProcess | % { Stop-Process -Id $_ -Force }"
+
+
+ARQUIVOS IMPORTANTES
+--------------------
+
+.env.local
+    Credenciais do Supabase. Não compartilhe e não faça commit dele.
+    O .gitignore já ignora esse arquivo.
+
+supabase/migrations/
+    Migrações SQL. A tabela "accounts" está definida aqui.
+
+src/app/auth/sign-up/
+    Formulário de criação de conta e página de sucesso.
+
+src/app/api/v1/sign-up/route.ts
+    Endpoint POST /api/v1/sign-up.
+
+src/server/
+    Lógica do servidor: criação de conta, hash de senha e cliente do Supabase.
+
+src/lib/validations/sign-up.ts
+    Regras de validação usadas no formulário e no servidor.
