@@ -8,7 +8,8 @@ export async function signSessionToken(
   secret: string,
   options: { expiresInSeconds?: number } = {},
 ): Promise<string> {
-  const expiresInSeconds = options.expiresInSeconds ?? DEFAULT_EXPIRES_IN_SECONDS;
+  const expiresInSeconds =
+    options.expiresInSeconds ?? DEFAULT_EXPIRES_IN_SECONDS;
   const now = Math.floor(Date.now() / 1000);
   return new SignJWT({})
     .setProtectedHeader({ alg: ALGORITHM })
@@ -24,9 +25,13 @@ export async function verifySessionToken(
   secret: string,
 ): Promise<string | null> {
   try {
-    const { payload } = await jwtVerify(token, new TextEncoder().encode(secret), {
-      algorithms: [ALGORITHM],
-    });
+    const { payload } = await jwtVerify(
+      token,
+      new TextEncoder().encode(secret),
+      {
+        algorithms: [ALGORITHM],
+      },
+    );
     return typeof payload.sub === "string" ? payload.sub : null;
   } catch {
     return null;

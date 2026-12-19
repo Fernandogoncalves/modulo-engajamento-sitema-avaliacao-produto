@@ -42,12 +42,24 @@ describe("POST /api/v1/sign-in", () => {
     expect((await res.json()).error).toBe("E-mail ou senha inválidos");
   });
   it("200, cria sessão e não devolve password nem salt", async () => {
-    signInMock.mockResolvedValueOnce({ id: "acc_1", email: "a@b.com", firstName: "Ana", lastName: "Silva" });
-    const res = await POST(req({ email: "a@b.com", password: "senha-correta" }));
+    signInMock.mockResolvedValueOnce({
+      id: "acc_1",
+      email: "a@b.com",
+      firstName: "Ana",
+      lastName: "Silva",
+    });
+    const res = await POST(
+      req({ email: "a@b.com", password: "senha-correta" }),
+    );
     expect(res.status).toBe(200);
     expect(createSessionMock).toHaveBeenCalledWith("acc_1");
     const body = await res.json();
-    expect(body).toEqual({ id: "acc_1", email: "a@b.com", firstName: "Ana", lastName: "Silva" });
+    expect(body).toEqual({
+      id: "acc_1",
+      email: "a@b.com",
+      firstName: "Ana",
+      lastName: "Silva",
+    });
   });
   it("500 para erro inesperado, sem vazar a mensagem interna", async () => {
     signInMock.mockRejectedValueOnce(new Error("detalhe interno do banco"));

@@ -14,11 +14,16 @@ describe("session token", () => {
     expect(await verifySessionToken(tampered, SECRET)).toBeNull();
   });
   it("devolve null para token assinado com outra chave", async () => {
-    const token = await signSessionToken("acc_123", "outra-chave-com-pelo-menos-32-chars");
+    const token = await signSessionToken(
+      "acc_123",
+      "outra-chave-com-pelo-menos-32-chars",
+    );
     expect(await verifySessionToken(token, SECRET)).toBeNull();
   });
   it("devolve null para token expirado", async () => {
-    const token = await signSessionToken("acc_123", SECRET, { expiresInSeconds: -1 });
+    const token = await signSessionToken("acc_123", SECRET, {
+      expiresInSeconds: -1,
+    });
     expect(await verifySessionToken(token, SECRET)).toBeNull();
   });
   it("devolve null para lixo", async () => {
