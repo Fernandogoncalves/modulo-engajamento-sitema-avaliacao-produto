@@ -29,7 +29,9 @@ describe("createReviewSchema", () => {
   });
 
   it("rejeita productId vazio, longo demais ou com caractere de controle", () => {
-    expect(() => createReviewSchema.parse({ ...base, productId: "" })).toThrow();
+    expect(() =>
+      createReviewSchema.parse({ ...base, productId: "" }),
+    ).toThrow();
     expect(() =>
       createReviewSchema.parse({ ...base, productId: "a".repeat(256) }),
     ).toThrow();
