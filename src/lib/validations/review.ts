@@ -6,16 +6,19 @@ const hasControlCharacter = (value: string) =>
     return code < 32 || code === 127;
   });
 
+// Regra do identificador do produto, compartilhada com a rota de listagem.
+export const productIdSchema = z
+  .string({ error: "Informe o produto" })
+  .trim()
+  .min(1, "Informe o produto")
+  .max(255, "O identificador do produto deve ter no máximo 255 caracteres")
+  .refine(
+    (value) => !hasControlCharacter(value),
+    "O identificador do produto contém caracteres inválidos",
+  );
+
 export const createReviewSchema = z.object({
-  productId: z
-    .string({ error: "Informe o produto" })
-    .trim()
-    .min(1, "Informe o produto")
-    .max(255, "O identificador do produto deve ter no máximo 255 caracteres")
-    .refine(
-      (value) => !hasControlCharacter(value),
-      "O identificador do produto contém caracteres inválidos",
-    ),
+  productId: productIdSchema,
   rating: z
     .number({ error: "Informe a nota" })
     .int("A nota deve ser um número inteiro")
