@@ -92,7 +92,9 @@ describe("POST /api/v1/nps", () => {
   });
 
   it("responde 500 sem vazar a mensagem interna", async () => {
-    mocks.saveNpsResponse.mockRejectedValue(new Error("detalhe interno secreto"));
+    mocks.saveNpsResponse.mockRejectedValue(
+      new Error("detalhe interno secreto"),
+    );
 
     const response = await POST(jsonRequest({ score: 5 }));
     const text = await response.text();

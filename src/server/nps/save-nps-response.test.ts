@@ -62,9 +62,12 @@ describe("saveNpsResponse", () => {
   });
 
   it("lança Error quando o banco falha", async () => {
-    db.result = { data: null as unknown as { id: string }, error: { message: "boom" } };
-    await expect(
-      saveNpsResponse({ score: 1, comment: null }),
-    ).rejects.toThrow("Falha ao salvar a resposta NPS");
+    db.result = {
+      data: null as unknown as { id: string },
+      error: { message: "boom" },
+    };
+    await expect(saveNpsResponse({ score: 1, comment: null })).rejects.toThrow(
+      "Falha ao salvar a resposta NPS",
+    );
   });
 });
