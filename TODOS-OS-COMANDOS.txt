@@ -123,6 +123,17 @@ git branch
 .env.local
     Credenciais do Supabase. Não compartilhe e não faça commit dele.
     O .gitignore já o ignora.
+    Variáveis: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
+    SUPABASE_JWKS_URL.
+    A chave SUPABASE_SECRET_KEY deve começar com "sb_secret_" (sem o "s" extra).
+    Se o cadastro retornar erro "Invalid API key", confira esse prefixo.
+    Depois de alterar o .env.local, reinicie o bun dev.
+
+CHAVES DO SUPABASE (painel: Project Settings > API Keys)
+    - Publishable key: pode ser exposta no navegador. Não está em uso ainda.
+    - Secret key: só no servidor. Nunca coloque no código do front-end.
+    - Para trocar a chave: crie a nova, atualize o .env.local, reinicie o
+      bun dev, teste o cadastro e só então apague a chave antiga.
 
 supabase/migrations/
     Migrações SQL. A tabela "accounts" está definida aqui.
@@ -136,11 +147,4 @@ src/app/api/v1/sign-up/route.ts
 src/server/
     Lógica do servidor: criação de conta, hash de senha e cliente do Supabase.
 
-src/lib/validations/sign-up.ts
-    Regras de validação usadas no formulário e no servidor.
-
-
-OBSERVAÇÃO
-----------
-Se o GitHub pedir autenticação, use um token de acesso pessoal ou faça login
-pelo navegador. Não grave senhas ou tokens dentro do projeto.
+cls

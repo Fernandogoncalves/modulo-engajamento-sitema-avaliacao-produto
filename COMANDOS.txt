@@ -67,6 +67,14 @@ ARQUIVOS IMPORTANTES
 .env.local
     Credenciais do Supabase. Não compartilhe e não faça commit dele.
     O .gitignore já ignora esse arquivo.
+    A chave SUPABASE_SECRET_KEY deve começar com "sb_secret_" (sem o "s" extra).
+    Depois de alterar o .env.local, reinicie o bun dev.
+
+CHAVES DO SUPABASE (painel: Project Settings > API Keys)
+    - Publishable key: pode ser exposta no navegador. Não está em uso ainda.
+    - Secret key: só no servidor. Nunca coloque no código do front-end.
+    - Para trocar a chave: crie a nova, atualize o .env.local, reinicie o
+      bun dev, teste o cadastro e só então apague a chave antiga.
 
 supabase/migrations/
     Migrações SQL. A tabela "accounts" está definida aqui.

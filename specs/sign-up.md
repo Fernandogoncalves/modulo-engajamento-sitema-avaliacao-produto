@@ -37,7 +37,7 @@ Precisamos imprentar o fluxo para criação de contas na plataforma, as pessoas 
 
 ## Você deve
 -   Criar a base do projeto com endpoint inicial para criação de conta
--   Cria base d projeto com uma página inicial para a interface de criação de conta
+-   Cria base de projeto com uma página inicial para a interface de criação de conta
 -   Configurar as bibliotecas base
 -   
 

@@ -1,17 +1,18 @@
+import { AuthShell } from "@/components/auth/auth-shell";
 import { SignUpForm } from "./sign-up-form";
 
 export default function SignUpPage() {
   return (
-    <main className="flex flex-1 items-center justify-center bg-muted/40 p-6">
-      <div className="w-full max-w-lg rounded-2xl border bg-background p-8 shadow-sm">
-        <header className="mb-8 flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Criar conta</h1>
-          <p className="text-sm text-muted-foreground">
-            Preencha os dados abaixo para começar.
-          </p>
-        </header>
-        <SignUpForm />
-      </div>
-    </main>
+    <AuthShell statement={{ lead: "Sua opinião", highlight: "começa aqui." }}>
+      <header className="mb-6 text-left">
+        <h1 className="text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-2xl lg:text-xl">
+          Criar conta
+        </h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          Preencha os dados abaixo para começar.
+        </p>
+      </header>
+      <SignUpForm />
+    </AuthShell>
   );
 }

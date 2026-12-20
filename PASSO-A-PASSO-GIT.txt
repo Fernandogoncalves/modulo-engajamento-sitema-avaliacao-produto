@@ -6,8 +6,16 @@ Pasta do projeto:
 
 Abra o terminal nessa pasta (no VS Code: Terminal > Novo Terminal, ou Ctrl+').
 
+STATUS ATUAL: PUBLICADO
+-----------------------
+- Repositório: https://github.com/Fernandogoncalves/modulo-engajamento-sitema-avaliacao-produto
+- Branch: main
+- Commit: d27cda6 "Base do projeto e criação de conta (sign-up)"
+- Repositório PÚBLICO. Se não for a intenção, mude para Private em
+  Settings > General > Danger Zone > Change visibility.
 
-PASSO 1: CRIAR O REPOSITÓRIO NO GITHUB
+
+PASSO 1: CRIAR O REPOSITÓRIO NO GITHUB                         [CONCLUÍDO]
 --------------------------------------
 1. Entre em github.com.
 2. Clique em "New" (ou no "+" > "New repository").
@@ -22,9 +30,9 @@ PASSO 1: CRIAR O REPOSITÓRIO NO GITHUB
        https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
 
 
-PASSO 2: CONFIGURAR SUA IDENTIDADE NO GIT (só na primeira vez no computador)
+PASSO 2: CONFIGURAR SUA IDENTIDADE NO GIT (só na primeira vez)  [CONCLUÍDO]
 ---------------------------------------------------------------------------
-O Git registra quem fez cada commit. Use o mesmo e-mail da sua conta do GitHub.
+O Git registra quem fez cada commit. Use o e-mail da sua conta do GitHub.
 
     git config --global user.name "Seu Nome"
     git config --global user.email "seu-email@exemplo.com"
@@ -32,8 +40,10 @@ O Git registra quem fez cada commit. Use o mesmo e-mail da sua conta do GitHub.
 Conferir:
     git config --global --list
 
+Sem isso, o commit falha com "Author identity unknown".
 
-PASSO 3: VER O QUE SERÁ ENVIADO
+
+PASSO 3: VER O QUE SERÁ ENVIADO                                [CONCLUÍDO]
 -------------------------------
     git status
 
@@ -41,25 +51,34 @@ Confirme que o arquivo .env.local NÃO aparece na lista.
 Ele é ignorado pelo .gitignore, por guardar as credenciais do Supabase.
 
 
-PASSO 4: PREPARAR OS ARQUIVOS (stage)
+PASSO 4: PREPARAR OS ARQUIVOS (stage)                          [CONCLUÍDO]
 -------------------------------------
     git add .
 
-O ponto final significa "tudo da pasta atual".
+ATENÇÃO à sintaxe:
+    git add .        (com espaço: correto)
+    git add.         (sem espaço: erro, o Git não reconhece "add.")
+    git add          (sem o ponto: nada é adicionado)
+
+Os avisos "LF will be replaced by CRLF" são normais no Windows e não são erro.
+
 Rode "git status" de novo: os arquivos devem aparecer em verde.
+NUNCA adicione o .env.local explicitamente (ex.: git add .env.local).
 
 
-PASSO 5: CRIAR O COMMIT
+PASSO 5: CRIAR O COMMIT                                        [CONCLUÍDO]
 -----------------------
     git commit -m "Base do projeto e criação de conta (sign-up)"
 
-Um commit é um registro do estado do projeto, com uma mensagem curta
-descrevendo a mudança.
+A mensagem entre aspas é a sua. Escreva uma descrição curta do que mudou.
+
+Se o commit saiu com a mensagem errada e ainda não foi enviado:
+    git commit --amend -m "Mensagem correta"
 
 
-PASSO 6: CONECTAR AO REPOSITÓRIO DO GITHUB
+PASSO 6: CONECTAR AO REPOSITÓRIO DO GITHUB                     [CONCLUÍDO]
 ------------------------------------------
-Troque a URL pela que você copiou no Passo 1:
+Digite o comando UMA vez, trocando a URL pela sua:
 
     git remote add origin https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
 
@@ -68,8 +87,10 @@ Troque a URL pela que você copiou no Passo 1:
 Para conferir:
     git remote -v
 
+Atenção: não repita "git remote add origin" dentro do próprio comando.
 
-PASSO 7: ENVIAR (push)
+
+PASSO 7: ENVIAR (push)                                         [CONCLUÍDO]
 ----------------------
     git push -u origin main
 
@@ -78,21 +99,34 @@ PASSO 7: ENVIAR (push)
 - main: a branch que será enviada
 - -u: o Git guarda essa ligação; nos próximos envios basta "git push"
 
-Na primeira vez, o Git pede autenticação. O GitHub não aceita senha comum. Opções:
-- Login pelo navegador: a janela do Git Credential Manager do Windows abre sozinha.
+Na primeira vez, o Git pede login. Opções:
+- "Sign in with your browser": abre o navegador para autorizar. Recomendado.
+- "Sign in with a code": use se o navegador não abrir.
 - Token de acesso pessoal: em GitHub > Settings > Developer settings >
   Personal access tokens, gere um token com permissão de escrita no repositório
-  e cole-o no lugar da senha.
+  e use-o no lugar da senha.
 
 Se o push for rejeitado dizendo que há mudanças remotas, rode:
     git pull
 e depois tente o push de novo.
 
 
-PASSO 8: CONFERIR NO GITHUB
+OPÇÃO ALTERNATIVA: PELO VS CODE (sem terminal)
+----------------------------------------------
+1. Abra o painel Source Control (ícone de ramificação na barra lateral, ou Ctrl+Shift+G).
+2. Clique em "+" nos arquivos, ou em "Stage All Changes".
+3. Escreva a mensagem no campo de cima e clique em "✓ Commit".
+4. Clique em "Sync Changes" ou "Push" na barra inferior para enviar.
+5. Para entrar no GitHub: ícone de conta (canto inferior esquerdo) > "Sign in with GitHub".
+
+A identidade (Passo 2) e o remote (Passo 6) continuam sendo feitos uma vez pelo terminal.
+
+
+PASSO 8: CONFERIR NO GITHUB                                    [CONCLUÍDO]
 ---------------------------
 Atualize a página do repositório. Os arquivos devem aparecer, e o commit
 "Base do projeto e criação de conta (sign-up)" deve estar listado.
+Confirme também que a pasta supabase/ aparece e que o .env.local NÃO aparece.
 
 
 CICLO DO DIA A DIA (depois do primeiro envio)
@@ -102,12 +136,27 @@ CICLO DO DIA A DIA (depois do primeiro envio)
     git commit -m "mensagem curta da mudança"   (registrar)
     git push                                    (enviar)
 
+Pelo VS Code, o mesmo ciclo é: Stage All > escrever a mensagem > Commit > Sync.
+
 
 SOLUÇÃO DE PROBLEMAS
 --------------------
+- "Author identity unknown"
+      Configure user.name e user.email (Passo 2).
+
+- "git: 'add.' is not a git command" / "Nothing specified, nothing added"
+      Use "git add ." com espaço e com ponto.
+
 - "fatal: remote origin already exists"
       Já existe um remote. Ajuste a URL com:
       git remote set-url origin https://github.com/SEU-USUARIO/NOME.git
+
+- "fatal: No configured push destination"
+      O remote ainda não foi adicionado. Faça o Passo 6.
+
+- "usage: git remote add ..."
+      Comando digitado de forma errada (por exemplo, com "git remote add" repetido).
+      Digite apenas uma vez: git remote add origin <URL>
 
 - "nothing to commit"
       Não há mudanças novas. Rode "git status" para conferir.
@@ -117,3 +166,7 @@ SOLUÇÃO DE PROBLEMAS
 
 - .env.local aparece no git status
       NÃO faça commit. Confira se o .gitignore contém a linha ".env*".
+      Se já estiver preparado, tire com: git rm --cached .env.local
+
+- Avisos "LF will be replaced by CRLF"
+      Não são erro. Para silenciar: git config --global core.autocrlf true
