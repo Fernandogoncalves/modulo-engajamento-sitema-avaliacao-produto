@@ -1,11 +1,13 @@
 import "server-only";
 import { supabaseAdmin } from "@/server/supabase";
-import { computeSummary, type ReviewSummary } from "./summary";
 
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
-// Tamanho de cada leitura das notas (o limite padrão de linhas do PostgREST).
-const RATINGS_PAGE_SIZE = 1000;
+
+export type ReviewSummary = {
+  count: number;
+  average: number | null;
+};
 
 export type ReviewItem = {
   id: string;
@@ -42,7 +44,7 @@ export async function listReviews({
   cursor = null,
 }: ListReviewsInput): Promise<ListReviewsResult> {
   const pageSize = Math.min(Math.max(Math.trunc(limit), 1), MAX_LIMIT);
-  const summary = computeSummary(await fetchAllRatings(productId));
+  const summary = await fetchSummary(productId);
 
   let cursorCreatedAt: string | null = null;
   if (cursor) {
@@ -118,26 +120,25 @@ async function findCursorCreatedAt(
   return new Date(data.created_at).toISOString();
 }
 
-async function fetchAllRatings(productId: string): Promise<number[]> {
-  const ratings: number[] = [];
+// Contagem e média calculadas no banco (função product_review_summary).
+async function fetchSummary(productId: string): Promise<ReviewSummary> {
+  const { data, error } = await supabaseAdmin.rpc("product_review_summary", {
+    p_product_id: productId,
+  });
 
-  for (let from = 0; ; from += RATINGS_PAGE_SIZE) {
-    const { data, error } = await supabaseAdmin
-      .from("reviews")
-      .select("rating")
-      .eq("product_id", productId)
-      .order("id", { ascending: true })
-      .range(from, from + RATINGS_PAGE_SIZE - 1);
-
-    if (error) {
-      throw new Error(`Falha ao calcular a média: ${error.message}`);
-    }
-
-    const page = data ?? [];
-    ratings.push(...page.map((row) => row.rating));
-
-    if (page.length < RATINGS_PAGE_SIZE) {
-      return ratings;
-    }
+  if (error) {
+    throw new Error(`Falha ao calcular a média: ${error.message}`);
   }
+
+  const row = (data ?? [])[0] as
+    | { review_count: number | string; average_rating: number | string | null }
+    | undefined;
+  if (!row || Number(row.review_count) === 0) {
+    return { count: 0, average: null };
+  }
+
+  return {
+    count: Number(row.review_count),
+    average: row.average_rating === null ? null : Number(row.average_rating),
+  };
 }

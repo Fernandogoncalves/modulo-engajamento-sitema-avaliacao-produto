@@ -91,6 +91,27 @@ describe("POST /api/v1/nps", () => {
     expect(mocks.saveNpsResponse).not.toHaveBeenCalled();
   });
 
+  it("responde 413 para corpo em stream que passa de 4096 bytes, sem Content-Length", async () => {
+    const encoder = new TextEncoder();
+    const chunk = encoder.encode(" ".repeat(1024));
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        controller.enqueue(chunk);
+      },
+    });
+    const request = new Request("http://localhost/api/v1/nps", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: stream,
+      duplex: "half",
+    } as RequestInit);
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(413);
+    expect(mocks.saveNpsResponse).not.toHaveBeenCalled();
+  });
+
   it("responde 500 sem vazar a mensagem interna", async () => {
     mocks.saveNpsResponse.mockRejectedValue(
       new Error("detalhe interno secreto"),

@@ -21,27 +21,34 @@ type Call = {
 
 const db: {
   items: Row[];
-  ratings: number[];
+  summary: {
+    review_count: number | string;
+    average_rating: number | string | null;
+  };
   cursorRow: { created_at: string } | null;
   calls: Call[];
-} = { items: [], ratings: [], cursorRow: null, calls: [] };
+  rpcCalls: { name: string; args: unknown }[];
+} = {
+  items: [],
+  summary: { review_count: 0, average_rating: null },
+  cursorRow: null,
+  calls: [],
+  rpcCalls: [],
+};
 
 function respond(call: Call) {
   if (call.maybeSingle) {
     return { data: db.cursorRow, error: null };
-  }
-  if (call.select === "rating") {
-    const [from, to] = call.range ?? [0, Number.MAX_SAFE_INTEGER];
-    return {
-      data: db.ratings.slice(from, to + 1).map((rating) => ({ rating })),
-      error: null,
-    };
   }
   return { data: db.items, error: null };
 }
 
 vi.mock("@/server/supabase", () => ({
   supabaseAdmin: {
+    rpc: (name: string, args: unknown) => {
+      db.rpcCalls.push({ name, args });
+      return Promise.resolve({ data: [db.summary], error: null });
+    },
     from: (table: string) => {
       expect(table).toBe("reviews");
       const call: Call = { filters: [] };
@@ -102,9 +109,10 @@ const itemsQuery = () => db.calls.find((c) => c.select?.includes("accounts"));
 
 beforeEach(() => {
   db.items = [];
-  db.ratings = [];
+  db.summary = { review_count: 0, average_rating: null };
   db.cursorRow = null;
   db.calls = [];
+  db.rpcCalls = [];
 });
 
 describe("listReviews", () => {
@@ -149,7 +157,6 @@ describe("listReviews", () => {
 
   it("cursor desconhecido responde página vazia", async () => {
     db.cursorRow = null;
-    db.ratings = [5];
 
     const result = await listReviews({ productId: "p1", cursor: "nao_existe" });
 
@@ -158,25 +165,34 @@ describe("listReviews", () => {
     expect(itemsQuery()).toBeUndefined();
   });
 
-  it("summary usa todas as avaliações do produto, não só a página", async () => {
+  it("summary vem do banco para o produto inteiro, não só da página", async () => {
     db.items = [makeRow(1, 5)];
-    db.ratings = [5, 4, 3, 2];
+    db.summary = { review_count: 4, average_rating: 3.5 };
 
     const result = await listReviews({ productId: "p1", limit: 1 });
 
     expect(result.summary).toEqual({ count: 4, average: 3.5 });
+    expect(db.rpcCalls).toEqual([
+      { name: "product_review_summary", args: { p_product_id: "p1" } },
+    ]);
   });
 
-  it("calcula a média lendo todas as notas, mesmo acima de 1000 avaliações", async () => {
+  it("não lê as notas linha a linha para calcular a média", async () => {
     db.items = [makeRow(1, 5)];
-    db.ratings = [
-      ...Array.from({ length: 1000 }, () => 5),
-      ...Array.from({ length: 500 }, () => 2),
-    ];
+    db.summary = { review_count: 1500, average_rating: 4 };
 
     const result = await listReviews({ productId: "p1" });
 
     expect(result.summary).toEqual({ count: 1500, average: 4 });
+    expect(db.calls.some((c) => c.select === "rating")).toBe(false);
+  });
+
+  it("converte média e contagem vindas como texto do PostgREST", async () => {
+    db.summary = { review_count: "3", average_rating: "4.3" };
+
+    const result = await listReviews({ productId: "p1" });
+
+    expect(result.summary).toEqual({ count: 3, average: 4.3 });
   });
 
   it("produto sem avaliações responde items vazio e average null", async () => {
